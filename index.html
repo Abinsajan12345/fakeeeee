@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <title>Payment Interface</title>
+
+    <style>
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Outfit', 'Google Sans', Roboto, sans-serif;
+            color: #fff;
+        }
+
+        /* Mock Mobile Device Wrapper */
+        .mobile-wrapper {
+            width: 390px;
+            height: 844px;
+            background-color: #121212;
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 8px solid #333;
+            /* Simulate phone bezel for desktop view */
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        /* App Header */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px 14px 16px;
+            z-index: 10;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-back {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            stroke: #fff;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background-color: #7d2888;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 16.5px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .user-phone {
+            font-size: 13px;
+            color: #a0a0a0;
+            margin-top: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-actions svg {
+            width: 20px;
+            height: 20px;
+            fill: #e0e0e0;
+            cursor: pointer;
+        }
+
+        /* Chat Scroll Area */
+        .chat-area {
+            flex: 1;
+            padding: 4px 16px 16px 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-area::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Payment Card */
+        .payment-card {
+            background-color: #292a2c;
+            border-radius: 28px;
+            padding: 16px 20px 20px 20px;
+            width: 275px;
+            align-self: flex-start;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .p-title {
+            font-size: 14.5px;
+            color: #e3e3e3;
+        }
+
+        .p-amount {
+            font-size: 38px;
+            font-weight: 300;
+            margin: 6px 0 16px 0;
+            color: #fff;
+            letter-spacing: -1px;
+        }
+
+        .rupee {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            margin-right: 2px;
+        }
+
+        .p-status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .p-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-check {
+            width: 16px;
+            height: 16px;
+            background-color: #34a853;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .status-check svg {
+            width: 10px;
+            height: 10px;
+            stroke: #fff;
+            stroke-width: 3.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .status-text {
+            font-size: 12.5px;
+            color: #e0e0e0;
+            font-weight: 400;
+            letter-spacing: 0.1px;
+        }
+
+        .chevron-icon {
+            width: 16px;
+            height: 16px;
+            stroke: #a0a0a0;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Date Separator */
+        .date-separator {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .sep-line {
+            flex: 1;
+            height: 1px;
+            background-color: #444;
+            transform: translateY(-3px);
+        }
+
+        .sep-curve {
+            width: 24px;
+            height: 12px;
+            flex-shrink: 0;
+        }
+
+        .sep-text {
+            color: #a0a0a0;
+            font-size: 11px;
+            padding: 0 4px;
+            letter-spacing: 0.2px;
+        }
+
+        /* Bottom Input Form Area */
+        .bottom-area {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px 28px 16px;
+            /* safe area padding */
+            background-color: #121212;
+            gap: 12px;
+        }
+
+        .btn-pay {
+            background-color: #a8c7fa;
+            color: #062e6f;
+            border: none;
+            border-radius: 100px;
+            padding: 0 24px;
+            height: 48px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            background-color: #1f1f23;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            height: 48px;
+            padding: 0 16px;
+        }
+
+        .msg-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .msg-input::placeholder {
+            color: #9aa0a6;
+        }
+
+        .send-icon {
+            width: 22px;
+            height: 22px;
+            stroke: #9aa0a6;
+            stroke-width: 1.5;
+            fill: none;
+            margin-left: 8px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-wrapper">
+        <!-- App Header -->
+        <div class="app-header">
+            <div class="header-left">
+                <svg class="icon-back" viewBox="0 0 24 24">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <div class="avatar">s</div>
+                <div class="user-info">
+                    <div class="user-name">superprofile</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <!-- Vertical Three Dots Menu Icon -->
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="2.2"></circle>
+                    <circle cx="12" cy="5" r="2.2"></circle>
+                    <circle cx="12" cy="19" r="2.2"></circle>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Scrollable Chat Area -->
+        <div class="chat-area" id="chatArea"></div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const chatArea = document.getElementById('chatArea');
+                let content = '';
+
+                const addPayCard = (dateStr, timeStr) => {
+                    // Random value between 200 and 1000
+                    const amount = Math.floor(Math.random() * (1000 - 200 + 1)) + 200;
+
+                    content += `
+            <div class="date-separator">
+                <div class="sep-line"></div>
+                <svg class="sep-curve" viewBox="0 0 24 12"><path d="M0 3 C 12 3, 12 6, 24 6" stroke="#444" fill="none" stroke-width="1" /></svg>
+                <div class="sep-text">${dateStr}, ${timeStr}</div>
+                <svg class="sep-curve" viewBox="0 0 24 12"><path d="M0 6 C 12 6, 12 3, 24 3" stroke="#444" fill="none" stroke-width="1" /></svg>
+                <div class="sep-line"></div>
+            </div>
+            <div class="payment-card">
+                <div class="p-title">Payment to you</div>
+                <div class="p-amount"><span class="rupee">₹</span>${amount}</div>
+                <div class="p-status-row">
+                    <div class="p-status">
+                        <div class="status-check">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <div class="status-text">Paid • ${dateStr}</div>
+                    </div>
+                    <svg class="chevron-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+            </div>`;
+                };
+
+                // Feb has 28 days
+                for (let i = 1; i <= 28; i++) {
+                    const h = Math.floor(Math.random() * 12) + 1;
+                    const m = Math.floor(Math.random() * 60).toString().padStart(2, '0');
+                    const ampm = Math.random() > 0.5 ? 'am' : 'pm';
+                    addPayCard(`${i} Feb 2026`, `${h}:${m} ${ampm}`);
+                }
+
+                // March 1 to 3
+                for (let i = 1; i <= 3; i++) {
+                    const h = Math.floor(Math.random() * 12) + 1;
+                    const m = Math.floor(Math.random() * 60).toString().padStart(2, '0');
+                    const ampm = Math.random() > 0.5 ? 'am' : 'pm';
+                    addPayCard(`${i} Mar 2026`, `${h}:${m} ${ampm}`);
+                }
+
+                // Keep the chat sorted and push directly into DOM
+                chatArea.innerHTML = content;
+
+                // Auto scroll to latest if desired
+                chatArea.scrollTop = chatArea.scrollHeight;
+            });
+        </script>
+
+        <!-- Bottom Input Bar -->
+        <div class="bottom-area">
+            <button class="btn-pay">Pay</button>
+            <div class="input-wrapper">
+                <input type="text" class="msg-input" placeholder="Message..." readonly>
+                <svg class="send-icon" viewBox="0 0 24 24">
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
